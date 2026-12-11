@@ -30,27 +30,18 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Music producer · Mixing engineer · Arranger</p>
-        <h1><span>Дмитрий</span><span class="outline">Стрелков</span></h1>
-        <div class="hero-actions">
-          <a class="button" href="#work">Смотреть работы</a>
-        </div>
+    <section class="cover" id="top" aria-labelledby="cover-name">
+      <img class="cover-photo" src="assets/dmitry-portrait.jpeg" alt="" fetchpriority="high">
+      <div class="cover-title">
+        <h1 id="cover-name">Дмитрий Стрелков</h1>
+        <p>Music producer · Mixing engineer · Arranger</p>
       </div>
-
-      <div class="hero-art">
-        <figure class="portrait-frame">
-          <img src="assets/dmitry-portrait.jpeg" alt="Дмитрий Стрелков — музыкальный продюсер и миксинг-инженер">
-          <figcaption>Phuket / Worldwide</figcaption>
-        </figure>
-      </div>
-
-      <div class="hero-meta">
-        <span>Продакшн с 2014</span>
-        <span>Живая музыка с 2010</span>
-        <span>Студия в Чалонге</span>
-      </div>
+      <a class="cover-jump" href="#work" aria-label="Перейти к портфолио">
+        <svg aria-hidden="true" width="14" height="30" viewBox="0 0 14 30" fill="none">
+          <path d="M7 3v23 M3 2l4 4 4-4 M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M7 29 3.8 22l3.2 1.7 3.2-1.7Z" fill="currentColor"/>
+        </svg>
+      </a>
     </section>
 
     <section class="work" id="work">
