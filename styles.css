@@ -115,6 +115,37 @@ h1 .outline { color: transparent; -webkit-text-stroke: 1px rgba(241,239,232,.72)
 .profile-spec strong { font: 400 clamp(22px, 2.35vw, 34px)/1.22 "Courier New", monospace; letter-spacing: -.045em; }
 .profile-spec-wide strong { font-size: clamp(18px, 1.65vw, 25px); color: #d8d5cd; }
 
+/* The biography reads as one illustrated story, not a separate photo gallery. */
+.about-story { position: relative; isolation: isolate; overflow: hidden; }
+.about-story::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,9,.90), rgba(10,10,9,.87) 45%, rgba(10,10,9,.95)), url("assets/about-studio-background.webp") center / cover no-repeat; pointer-events: none; }
+.about-story .about-title { margin: 0 0 clamp(36px, 6vw, 80px); text-transform: none; }
+.about-chapter { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: center; gap: clamp(30px, 6vw, 90px); }
+.about-copy { max-width: 680px; color: #e4e1da; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.75; }
+.about-copy p { margin: 0; }
+.about-copy p + p { margin-top: 1.1em; }
+.about-copy .about-opening { color: var(--text); font-size: clamp(23px, 2.6vw, 36px); line-height: 1.35; letter-spacing: -.035em; }
+.about-archive { display: grid; gap: 12px; align-items: start; }
+.about-photo { margin: 0; overflow: hidden; border: 1px solid rgba(241,239,232,.23); background: var(--surface); }
+.about-photo img { display: block; width: 100%; height: auto; }
+.about-photo-practice { width: 92%; }
+.about-photo-early { width: 75%; justify-self: end; margin-top: -28px; position: relative; box-shadow: 0 15px 42px rgba(0,0,0,.4); }
+.about-keys { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); margin-top: clamp(58px, 9vw, 124px); }
+.about-keys .about-copy { grid-column: 2; grid-row: 1; }
+.about-photo-keys { grid-column: 1; grid-row: 1; aspect-ratio: 5 / 4; }
+.about-photo-keys img { width: 100%; height: 100%; object-fit: cover; object-position: center 91%; }
+.about-studio-story { margin-top: clamp(58px, 9vw, 124px); min-height: 540px; display: flex; align-items: center; padding: clamp(28px, 5.5vw, 76px); border: 1px solid var(--line); background: linear-gradient(90deg, rgba(10,10,9,.96) 0%, rgba(10,10,9,.89) 33%, rgba(10,10,9,.76) 62%, rgba(10,10,9,.28) 100%), url("assets/about-studio-background.webp") center / cover no-repeat; }
+.about-studio-story .about-copy { max-width: 650px; color: #f1efe8; }
+.about-copy .about-conclusion { color: #fff; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.4; letter-spacing: -.025em; }
+.about-story .profile-specs { margin-top: clamp(38px, 6vw, 80px); background: rgba(10,10,9,.70); }
+
+@media (max-width: 760px) {
+  .about-chapter { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .about-keys .about-copy, .about-photo-keys { grid-column: 1; grid-row: auto; }
+  .about-photo-keys { aspect-ratio: 5 / 4; }
+  .about-photo-early { margin-top: -12px; width: 82%; }
+  .about-studio-story { min-height: 0; background: linear-gradient(180deg, rgba(10,10,9,.92) 0%, rgba(10,10,9,.88) 64%, rgba(10,10,9,.23) 100%), url("assets/about-studio-background.webp") 56% center / cover no-repeat; padding: 26px 20px 160px; }
+}
+
 .photo-grid { columns: 3 340px; column-gap: 14px; }
 .photo-card { position: relative; width: 100%; min-height: 0; display: inline-block; break-inside: avoid; margin: 0 0 14px; overflow: hidden; border: 1px solid var(--line); background: #111; vertical-align: top; }
 .photo-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,.76) 100%); pointer-events: none; }
@@ -226,6 +257,7 @@ h1 .outline { color: transparent; -webkit-text-stroke: 1px rgba(241,239,232,.72)
 .project-body { padding: 28px; border-top: 1px solid var(--line); }
 .project-body h3 { margin-bottom: 14px; font: 400 clamp(25px, 2.4vw, 38px)/1.08 "Courier New", monospace; letter-spacing: -.05em; }
 .project-body > p:not(.project-type) { max-width: 710px; color: var(--muted); }
+.project-batista-story > p:not(.project-type) { margin: 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.65; color: #d8d5cd; }
 .project-tags, .gear-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .project-tags span, .gear-list span { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: #b8b5ad; font: 11px/1 "Courier New", monospace; text-transform: uppercase; letter-spacing: .08em; }
 .case-play-button { width: max-content; min-height: 48px; margin: 22px 0; padding: 5px 16px 5px 7px; display: inline-flex; align-items: center; gap: 11px; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
